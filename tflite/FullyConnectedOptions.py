@@ -56,8 +56,15 @@ class FullyConnectedOptions(object):
             return bool(self._tab.Get(flatbuffers.number_types.BoolFlags, o + self._tab.Pos))
         return False
 
+    # FullyConnectedOptions
+    def QuantizedBiasType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(12))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int8Flags, o + self._tab.Pos)
+        return 0
+
 def FullyConnectedOptionsStart(builder):
-    builder.StartObject(4)
+    builder.StartObject(5)
 
 def Start(builder):
     FullyConnectedOptionsStart(builder)
@@ -85,6 +92,12 @@ def FullyConnectedOptionsAddAsymmetricQuantizeInputs(builder, asymmetricQuantize
 
 def AddAsymmetricQuantizeInputs(builder, asymmetricQuantizeInputs):
     FullyConnectedOptionsAddAsymmetricQuantizeInputs(builder, asymmetricQuantizeInputs)
+
+def FullyConnectedOptionsAddQuantizedBiasType(builder, quantizedBiasType):
+    builder.PrependInt8Slot(4, quantizedBiasType, 0)
+
+def AddQuantizedBiasType(builder, quantizedBiasType):
+    FullyConnectedOptionsAddQuantizedBiasType(builder, quantizedBiasType)
 
 def FullyConnectedOptionsEnd(builder):
     return builder.EndObject()

@@ -70,8 +70,15 @@ class Conv2DOptions(object):
             return self._tab.Get(flatbuffers.number_types.Int32Flags, o + self._tab.Pos)
         return 1
 
+    # Conv2DOptions
+    def QuantizedBiasType(self):
+        o = flatbuffers.number_types.UOffsetTFlags.py_type(self._tab.Offset(16))
+        if o != 0:
+            return self._tab.Get(flatbuffers.number_types.Int8Flags, o + self._tab.Pos)
+        return 0
+
 def Conv2DOptionsStart(builder):
-    builder.StartObject(6)
+    builder.StartObject(7)
 
 def Start(builder):
     Conv2DOptionsStart(builder)
@@ -111,6 +118,12 @@ def Conv2DOptionsAddDilationHFactor(builder, dilationHFactor):
 
 def AddDilationHFactor(builder, dilationHFactor):
     Conv2DOptionsAddDilationHFactor(builder, dilationHFactor)
+
+def Conv2DOptionsAddQuantizedBiasType(builder, quantizedBiasType):
+    builder.PrependInt8Slot(6, quantizedBiasType, 0)
+
+def AddQuantizedBiasType(builder, quantizedBiasType):
+    Conv2DOptionsAddQuantizedBiasType(builder, quantizedBiasType)
 
 def Conv2DOptionsEnd(builder):
     return builder.EndObject()
